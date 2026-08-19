@@ -1,0 +1,31 @@
+name: API 36 audit
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # The auditor must fire on the sample project, otherwise a refactor has
+      # silently broken the checks.
+      - name: Self-test against the broken sample
+        run: |
+          python tools/api36_audit.py samples/legacy-app --fail-on high \
+            && { echo "expected findings in the sample but got none"; exit 1; } \
+            || echo "sample still produces high-severity findings, as intended"
+
+      - name: JSON output is valid
+        run: python tools/api36_audit.py samples/legacy-app --json | python -m json.tool > /dev/null
+
+      - name: Shell script syntax
+        run: bash -n tools/check_so_alignment.sh
