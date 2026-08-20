@@ -119,6 +119,16 @@ Google's own pages are the authority and should be read alongside these:
 
 ---
 
+## Want it done rather than doing it yourself
+
+If you would rather hand the migration over, I do it as a fixed-scope package:
+
+**[Migrate your Android app to target API 36](https://www.upwork.com/services/product/development-it-migrate-your-android-app-to-target-api-36-for-google-play-compliance-2090082454389827014)** — from $200, 2 day delivery.
+
+Same auditor, same 16 KB alignment check, plus the fixes as a pull request, a signed AAB, and a written report of every change. The baseline audit comes first, before any code moves — so you see what is actually wrong before committing to the rest.
+
+---
+
 ## Why I wrote this
 
 I work on Android payment terminals, where a bad release is not a bad review — it is a terminal in a shop that cannot take a card. Most of my time goes on the paths nobody demos: the decline, the timeout, the device-specific failure. Play deadline migrations have the same shape. The bump is trivial; the behaviour changes are where the money goes.
